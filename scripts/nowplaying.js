@@ -38,7 +38,7 @@ let tgChannelPhoto = readCachedTgPhoto();
 async function getTgPhoto() {
     if (tgChannelPhoto) return tgChannelPhoto;
     try {
-        const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent('https://t.me/+SAqK0Ld2pylkZDMy')}&_t=${Date.now()}`);
+        const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent('https://t.me/+OfqaZ2KIp1xlYWE1')}&_t=${Date.now()}`);
         if (res.ok) {
             const html = await res.text();
             const match = html.match(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+/i)
@@ -52,7 +52,7 @@ async function getTgPhoto() {
     } catch (e) {}
 
     try {
-        const res2 = await fetch(`https://r.jina.ai/https://t.me/+SAqK0Ld2pylkZDMy`);
+        const res2 = await fetch(`https://r.jina.ai/https://t.me/+OfqaZ2KIp1xlYWE1`);
         if (res2.ok) {
             const txt = await res2.text();
             const match2 = txt.match(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"'\)\\]+/i);
@@ -156,74 +156,42 @@ async function renderTrack(track) {
         statusLabel = isRu ? `ИСТОРИЯ #${currentTrackIndex + 1}` : `HISTORY #${currentTrackIndex + 1}`;
     }
         
-    const timeDurationLabel = isLive
-        ? (isRu ? 'ПОТОК' : 'STREAMING')
-        : (isRu ? 'ПРОСЛУШАНО' : 'SCROBBLED');
-
     const hasPrev = currentTrackIndex > 0;
     const hasNext = currentTrackIndex < recentTracksList.length - 1;
     const viz = m3Viz.modeInfo(isRu ? 'ru' : 'en');
 
+    const renderKey = JSON.stringify([trackUrl, trackName, artist, album, urlPhoto, statusLabel, hasPrev, hasNext]);
+    if (card.dataset.renderKey === renderKey) return;
+    card.dataset.renderKey = renderKey;
+    const focusedControl = card.contains(document.activeElement) ? document.activeElement.id : '';
     card.innerHTML = `
         <md-elevation></md-elevation>
         <div class="m3-player-wrapper ${isLive ? 'is-playing' : 'is-idle'}">
-            <canvas class="m3-viz-bg ${m3Viz.mode === 'off' ? 'viz-off' : ''}" aria-hidden="true"></canvas>
             <div class="m3-player-main">
-                <div class="m3-player-art-wrap">
-                    <img src="${safePhoto}" alt="${safeName}" class="m3-player-art">
-                    <div class="m3-art-glow" style="${safePhoto ? `background-image: url('${safePhoto}')` : ''}"></div>
-                    <div class="m3-player-status-badge ${isLive ? 'live-badge' : 'idle-badge'}">
-                        ${isLive ? `
-                            <div class="m3-equalizer">
-                                <span class="eq-bar eq-1"></span>
-                                <span class="eq-bar eq-2"></span>
-                                <span class="eq-bar eq-3"></span>
-                                <span class="eq-bar eq-4"></span>
-                            </div>
-                        ` : '<md-icon class="status-mini-icon">history</md-icon>'}
-                        <span>${statusLabel}</span>
+                <img src="${safePhoto}" alt="" class="m3-player-art">
+                <div class="m3-track-meta">
+                    <div class="m3-player-status-badge">
+                        <md-icon aria-hidden="true">${isLive ? 'graphic_eq' : 'history'}</md-icon>
+                        ${statusLabel}
                     </div>
+                    <a href="${safeUrl}" target="_blank" class="m3-track-title" title="${safeName}">${safeName}</a>
+                    <div class="m3-track-artist">${safeArtist}</div>
+                    ${album ? `<div class="m3-track-album">${safeAlbum}</div>` : ''}
                 </div>
-
-                <div class="m3-player-content">
-                    <div class="m3-player-header">
-                        <div class="m3-track-meta">
-                            <a href="${safeUrl}" target="_blank" class="m3-track-title" title="${safeName}">${safeName}</a>
-                            <div class="m3-track-artist">${safeArtist}</div>
-                            ${album ? `<div class="m3-track-album">${safeAlbum}</div>` : ''}
-                        </div>
-                        <div class="m3-header-actions">
-                            <button class="m3-viz-btn" id="m3-viz-btn" type="button" title="${viz.title}" aria-label="${viz.title}">
-                                <md-icon>${viz.icon}</md-icon>
-                            </button>
-                            <a href="${safeUrl}" target="_blank" class="m3-lastfm-link" title="Open in Koito">
-                                <md-icon>open_in_new</md-icon>
-                            </a>
-                        </div>
+                <div class="m3-player-controls">
+                    <button class="m3-ctrl-btn" id="m3-viz-btn" type="button" title="${viz.title}" aria-label="${viz.title}">
+                        <md-icon aria-hidden="true">${viz.icon}</md-icon>
+                    </button>
+                    <div class="m3-viz-strip">
+                        <canvas class="m3-viz-bg ${m3Viz.mode === 'off' ? 'viz-off' : ''}" aria-hidden="true"></canvas>
                     </div>
-
-                    <div class="m3-player-progress-container">
-                        <div class="m3-progress-bar">
-                            <div class="m3-progress-fill ${isLive ? 'progress-animated' : ''}"></div>
-                            <div class="m3-progress-thumb"></div>
-                        </div>
-                        <div class="m3-progress-time">
-                            <span class="time-current">${isLive ? 'LIVE' : `#${currentTrackIndex + 1}`}</span>
-                            <span class="time-duration">${timeDurationLabel}</span>
-                        </div>
-                    </div>
-
-                    <div class="m3-player-controls">
-                        <button class="m3-ctrl-btn" id="m3-prev-btn" title="Previous track" ${!hasPrev ? 'disabled' : ''}>
-                            <md-icon>skip_previous</md-icon>
-                        </button>
-                        <a href="${safeUrl}" target="_blank" class="m3-ctrl-btn play-btn" title="${isLive ? 'Listening now' : 'Open in Koito'}">
-                            <md-icon>${isLive ? 'volume_up' : 'play_arrow'}</md-icon>
-                        </a>
-                        <button class="m3-ctrl-btn" id="m3-next-btn" title="Next track" ${!hasNext ? 'disabled' : ''}>
-                            <md-icon>skip_next</md-icon>
-                        </button>
-                    </div>
+                    <button class="m3-ctrl-btn" id="m3-prev-btn" aria-label="${isRu ? 'Новее' : 'Newer track'}" ${!hasPrev ? 'disabled' : ''}>
+                        <md-icon aria-hidden="true">chevron_left</md-icon>
+                    </button>
+                    <button class="m3-ctrl-btn" id="m3-next-btn" aria-label="${isRu ? 'Старее' : 'Older track'}" ${!hasNext ? 'disabled' : ''}>
+                        <md-icon aria-hidden="true">chevron_right</md-icon>
+                    </button>
+                    <a href="${safeUrl}" target="_blank" class="m3-ctrl-btn m3-koito">Koito <md-icon aria-hidden="true">open_in_new</md-icon></a>
                 </div>
             </div>
         </div>
@@ -263,6 +231,10 @@ async function renderTrack(track) {
     }
 
     m3Viz.mount(card, isLive);
+    if (focusedControl) {
+        const control = document.getElementById(focusedControl);
+        (control?.disabled ? (hasNext ? nextBtn : prevBtn) : control)?.focus({ preventScroll: true });
+    }
 }
 
 async function nowPlaying() {

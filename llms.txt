@@ -7,7 +7,7 @@
 - Name: AR34 / ArThirtyFour
 - Role: Python/JavaScript developer
 - Stack: Python, JavaScript, Flask, Vue.js, Docker, Linux, Matrix
-- Projects: Extera (Matrix client, FluffyChat fork), KangelPlugins (exteraGram plugin system)
+- Projects: KangelPlugins (exteraGram plugins), Needy.rs, forgejo-notifi-bot
 - Self-hosted: Matrix, SearXNG, Git
 
 ## Links
@@ -16,7 +16,8 @@
 - [GitHub](https://github.com/ArThirtyFour)
 - [Telegram](https://t.me/ArThirtyFour)
 - [Blog](https://t.me/perexodnik_ar34)
-- [Matrix client Extera](https://source.extera.xyz/Extera/Extera)
+- [Needy.rs](https://github.com/needy-rs/core)
+- [forgejo-notifi-bot](https://github.com/ArThirtyFour/forgejo-notifi-bot)
 - [Matrix server](https://matrix.kangel.xyz)
 - [SearXNG](https://search.kangel.xyz)
 - [Git server](https://git.kangel.xyz)

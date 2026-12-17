@@ -159,16 +159,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const translations = {
         ru: {
+            phrases: ['Python + JS Dev', 'Full stack enjoyer','Селф-хостед дурачок', 'Arch user', 'Напишу сюда.. например', 'Я рыгнул'],
+            languages: 'Языки',
             title: 'AR34 | Mаня-Сайт',
-            greeting: 'Ку , я <span class="gradient-text">AR34!</span>',
+            greeting: 'Ку, я <span>AR34!</span>',
             moreDetails: 'Подробнее тут',
             blogLabel: 'Мой блог',
             loadingTrack: 'Загрузка трека...',
             myStack: '> Мой Тех. Стек <',
             githubContributions: '> Контрибьюции (GitHub + Forgejo) <',
             activeProjects: '> Активные Проекты <',
-            exteraSubtitle: 'Matrix клиент',
-            exteraDesc: 'FluffyChat fork на стероидах. E2EE, голосовые звонки, Material You, кастомные эмодзи и многое другое.',
+            needySubtitle: 'Порт игры на Rust',
+            needyDesc: 'Неофициальный порт NEEDY GIRL OVERDOSE / NEEDY STREAMER OVERLOAD.',
+            forgejoBotSubtitle: 'Telegram-бот',
+            forgejoBotDesc: 'Присылает в Telegram уведомления о коммитах, задачах и релизах из Forgejo и Gitea.',
             kangelPluginsSubtitle: 'Exteragram плагины',
             kangelPluginsDesc: 'Разработка плагинов для exteraGram (Python)',
             vpnServiceSubtitle: 'VPN Сервис',
@@ -182,19 +186,22 @@ document.addEventListener('DOMContentLoaded', () => {
             streamingLabel: 'ПОТОК',
             scrobbledLabel: 'ПРОСЛУШАНО',
             footerQuote: '"Ведь я и есть тот самый интернет-ангел....\n        Которого вы проебали"',
-            phrases: ['Python + JS Dev', 'Full stack enjoyer','Селф-хостед дурачок', 'Arch user', 'Напишу сюда.. например', 'Я рыгнул']
         },
         en: {
+            phrases: ['Python + JS Dev', 'Full stack enjoyer', 'Self-hosted fool XD','Arch user', 'Just writing here.. for example', 'SUKA BLYAT'],
+            languages: 'Languages',
             title: 'AR34 | My Site',
-            greeting: 'Hi, I\'m <span class="gradient-text">AR34!</span>',
+            greeting: 'Hi, I\'m <span>AR34!</span>',
             moreDetails: 'More details here',
             blogLabel: 'My blog',
             loadingTrack: 'Loading track...',
             myStack: '> My Stack <',
             githubContributions: '> Contributions (GitHub + Forgejo) <',
             activeProjects: '> Active Projects <',
-            exteraSubtitle: 'Matrix Client',
-            exteraDesc: 'FluffyChat fork on steroids. E2EE, voice calls, Material You, custom emotes and much more.',
+            needySubtitle: 'Rust game port',
+            needyDesc: 'An unofficial port of NEEDY GIRL OVERDOSE / NEEDY STREAMER OVERLOAD.',
+            forgejoBotSubtitle: 'Telegram bot',
+            forgejoBotDesc: 'Sends Telegram notifications for commits, issues and releases on Forgejo and Gitea.',
             kangelPluginsSubtitle: 'Exteragram Plugins',
             kangelPluginsDesc: 'Development of a prototype plugins system for Exteragram (Python)',
             vpnServiceSubtitle: 'VPN Service',
@@ -208,24 +215,44 @@ document.addEventListener('DOMContentLoaded', () => {
             streamingLabel: 'STREAMING',
             scrobbledLabel: 'SCROBBLED',
             footerQuote: '"After all, I am that very internet angel....\n        That you messed up"',
-            phrases: ['Python + JS Dev', 'Full stack enjoyer', 'Self-hosted fool XD','Arch user', 'Just writing here.. for example', 'SUKA BLYAT']
         }
     };
 
   
     let currentLang = localStorage.getItem('language') || (navigator.language.startsWith('ru') ? 'ru' : 'en');
 
-    const subtitleElement = document.getElementById('subtitle-text');
-    let phrases = translations[currentLang].phrases;
-    let phraseIndex = 0;
-    const time_pause = 100; 
-    const display_time = 1500;
-    let isAnimating = false; 
+    let phraseTimer;
+    function typePhrases(phrases) {
+        clearTimeout(phraseTimer);
+        const subtitle = document.getElementById('subtitle-text');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            subtitle.textContent = phrases[0];
+            return;
+        }
+        let index = 0;
+        let length = 0;
+        let deleting = false;
+        function tick() {
+            const text = phrases[index];
+            length += deleting ? -1 : 1;
+            const complete = length === text.length;
+            subtitle.textContent = text.slice(0, length) + (complete ? '' : '|');
+            if (complete) deleting = true;
+            if (!length) {
+                deleting = false;
+                index = (index + 1) % phrases.length;
+            }
+            phraseTimer = setTimeout(tick, complete ? 1500 : 100);
+        }
+        tick();
+    }
+
     function applyLanguage(lang) {
         currentLang = lang;
         localStorage.setItem('language', lang);
         
         const t = translations[lang];
+        typePhrases(t.phrases);
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
@@ -253,101 +280,15 @@ document.addEventListener('DOMContentLoaded', () => {
             footerMessage.style.display = lang === 'ru' ? 'block' : 'none';
         }
 
-        phrases = t.phrases;
-        phraseIndex = 0;
-
         if (typeof window.nowPlaying === 'function') {
             window.nowPlaying();
         }
     }
 
-    const langSwitcher = document.getElementById('lang-switcher');
-    if (langSwitcher) {
-        langSwitcher.addEventListener('click', () => {
-            isAnimating = false;
-            
-            const newLang = currentLang === 'ru' ? 'en' : 'ru';
-            applyLanguage(newLang);
-            
-            if (subtitleElement) {
-                subtitleElement.innerHTML = '&nbsp;|';
-                phraseIndex = 0;
-                setTimeout(() => {
-                    isAnimating = true;
-                    nextPhrase();
-                }, 100);
-            }
-        });
-    }
-
+    document.getElementById('lang-switcher').addEventListener('click', () => {
+        applyLanguage(currentLang === 'ru' ? 'en' : 'ru');
+    });
     applyLanguage(currentLang);
-
-    if (subtitleElement) {
-        function typeAndErase(text, callback) {
-            let charIndex = 0;
-            let currentHtml = '';
-            let isErasing = false;
-            let currentTimer = null;
-
-            function type() {
-                if (!isAnimating) {
-                    return;
-                }
-                
-                if (!isErasing) {
-                    if (charIndex < text.length) {
-                        currentHtml = text.substring(0, charIndex + 1) + '|';
-                        subtitleElement.innerHTML = currentHtml;
-                        charIndex++;
-                        currentTimer = setTimeout(type, time_pause);
-                    } else {
-                        subtitleElement.innerHTML = text;
-                        isErasing = true;
-                        currentTimer = setTimeout(type, display_time);
-                    }
-                } else {
-                    if (charIndex > 0) {
-                        charIndex--;
-                        currentHtml = text.substring(0, charIndex) + '|';
-                        subtitleElement.innerHTML = currentHtml;
-                        currentTimer = setTimeout(type, time_pause);
-                    } else {
-                        subtitleElement.innerHTML = '&nbsp;|';
-                        if (isAnimating) {
-                            callback();
-                        }
-                    }
-                }
-            }
-            type();
-        }
-
-        function nextPhrase() {
-            if (!isAnimating) {
-                return;
-            }
-            
-            typeAndErase(phrases[phraseIndex], () => {
-                if (!isAnimating) {
-                    return;
-                }
-                
-                phraseIndex++;
-                if (phraseIndex >= phrases.length) {
-                    phraseIndex = 0; 
-                }
-                setTimeout(() => {
-                    if (isAnimating) {
-                        nextPhrase();
-                    }
-                }, time_pause);
-            });
-        }
-
-
-        isAnimating = true;
-        setTimeout(nextPhrase, 800);
-    }
 
     function bindGraphTooltip(graphContainer, showBreakdown) {
         const tip = graphContainer.querySelector('#graph-tooltip');
@@ -654,12 +595,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const greetingTitle = document.querySelector('header h1');
     if (greetingTitle) {
+        greetingTitle.tabIndex = 0;
+        greetingTitle.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                greetingTitle.click();
+            }
+        });
         greetingTitle.style.cursor = 'pointer';
         greetingTitle.addEventListener('click', (e) => {
             shapeBurst(e.clientX || window.innerWidth / 2, e.clientY || 150);
         });
     }
-    const avatar = document.querySelector('.avatar');
+    const avatar = document.querySelector('.portrait');
     if (avatar) {
         avatar.style.cursor = 'pointer';
         avatar.addEventListener('click', (e) => {
@@ -669,4 +617,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     armReveal();
-}); 
+});

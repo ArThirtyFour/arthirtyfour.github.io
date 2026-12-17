@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AR34 — Python/JS-разработчик, self-hosted и Matrix</title>
-    <meta name="description" content="AR34 — Python/JS-разработчик. Matrix-клиент Extera, плагины для exteraGram, бесплатный VPN и собственные self-hosted сервисы: Matrix, SearXNG и Git.">
+    <meta name="description" content="AR34 — Python/JS-разработчик. KangelPlugins для exteraGram, Needy.rs, Telegram-бот для Forgejo, бесплатный VPN и собственные self-hosted сервисы: Matrix, SearXNG и Git.">
     <link rel="canonical" href="https://kangel.xyz/">
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
@@ -13,7 +13,7 @@
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="AR34">
     <meta property="og:title" content="AR34 — Python/JS-разработчик, self-hosted и Matrix">
-    <meta property="og:description" content="Matrix-клиент Extera, плагины для exteraGram, бесплатный VPN и self-hosted сервисы: Matrix, SearXNG и Git.">
+    <meta property="og:description" content="KangelPlugins для exteraGram, Needy.rs, Telegram-бот для Forgejo, бесплатный VPN и self-hosted сервисы: Matrix, SearXNG и Git.">
     <meta property="og:url" content="https://kangel.xyz/">
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/149522975?v=4&amp;s=512">
     <meta property="og:image:width" content="512">
@@ -24,7 +24,7 @@
     <meta property="profile:username" content="ArThirtyFour">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="AR34 — Python/JS-разработчик, self-hosted и Matrix">
-    <meta name="twitter:description" content="Matrix-клиент Extera, плагины для exteraGram, бесплатный VPN и self-hosted сервисы: Matrix, SearXNG и Git.">
+    <meta name="twitter:description" content="KangelPlugins для exteraGram, Needy.rs, Telegram-бот для Forgejo, бесплатный VPN и self-hosted сервисы: Matrix, SearXNG и Git.">
     <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/149522975?v=4&amp;s=512">
 
     <script type="application/ld+json">
@@ -56,7 +56,7 @@
           "url": "https://kangel.xyz/",
           "image": "https://avatars.githubusercontent.com/u/149522975?v=4",
           "jobTitle": "Python/JavaScript Developer",
-          "description": "Python/JS-разработчик, автор Matrix-клиента Extera и плагинов для exteraGram.",
+          "description": "Python/JS-разработчик, проекты: KangelPlugins, Needy.rs, forgejo-notifi-bot.",
           "knowsAbout": ["Python", "JavaScript", "Flask", "Vue.js", "Docker", "Linux", "Matrix"],
           "sameAs": [
             "https://github.com/ArThirtyFour",
@@ -76,7 +76,7 @@
     <link rel="preconnect" href="https://esm.run" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preload" href="fonts/GoogleSans-Medium.ttf" as="font" type="font/ttf" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Roboto:wght@400;500;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
 
     <script type="importmap">
     {
@@ -93,215 +93,161 @@
       }
     </script>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=6">
     <script src="scripts/m3-shapes.js"></script>
     <script src="scripts/nowplaying.js"></script>
     <link rel="icon" href="https://img.icons8.com/?size=100&id=bGv5vHhwLQi3&format=png&color=000000">
 </head>
 <body>
-    <div class="language-switcher">
-        <md-filled-tonal-button id="lang-switcher" title="Switch language">
-            <md-icon slot="icon">language</md-icon>
-            <span id="lang-text">RU</span>
-        </md-filled-tonal-button>
-    </div>
-
-    <header>
-        <div class="avatar-wrapper">
-            <img src="https://avatars.githubusercontent.com/u/149522975?v=4" alt="AR34 Avatar" class="avatar" width="240" height="240" fetchpriority="high" decoding="async">
-        </div>
-        <h1 data-i18n="greeting">Ку , я <span class="gradient-text">AR34!</span></h1>
-        <p class="subtitle" id="subtitle-text"></p>
-        
-        <div class="social-links">
-            <div class="button-group">
-                <md-filled-tonal-button href="https://t.me/ArThirtyFour" target="_blank" class="m3-btn">
-                    <img slot="icon" src="https://img.icons8.com/?size=100&id=lUktdBVdL4Kb&format=png&color=FFFFFF" alt="Telegram" width="20" height="20" decoding="async">
-                    Telegram
-                </md-filled-tonal-button>
-                <md-filled-tonal-button href="https://github.com/ArThirtyFour" target="_blank" class="m3-btn">
-                    <img slot="icon" src="https://img.icons8.com/?size=100&id=62856&format=png&color=FFFFFF" alt="Github" width="20" height="20" decoding="async">
-                    Github
-                </md-filled-tonal-button>
-                <md-filled-tonal-button href="https://www.tiktok.com/@kangel_interneta_" target="_blank" class="m3-btn">
-                    <img slot="icon" src="https://img.icons8.com/?size=100&id=118638&format=png&color=FFFFFF" alt="TikTok" width="20" height="20" decoding="async">
-                    TikTok
-                </md-filled-tonal-button>
-                <md-filled-tonal-button href="https://matrix.to/#/@kangel:matrix.kangel.xyz" target="_blank" class="m3-btn">
-                    <img slot="icon" src="https://img.icons8.com/?size=100&id=uWgXc4LrgneZ&format=png&color=FFFFFF" alt="Matrix" width="20" height="20" decoding="async">
-                    Matrix
-                </md-filled-tonal-button>
-                <md-filled-tonal-button href="https://steamcommunity.com/profiles/76561199780032103/" target="_blank" class="m3-btn">
-                    <img slot="icon" src="https://img.icons8.com/?size=100&id=468&format=png&color=FFFFFF" alt="Steam" width="20" height="20" decoding="async">
-                    Steam
-                </md-filled-tonal-button>
+    <main>
+        <header>
+            <button id="lang-switcher" title="RU / EN"><md-icon aria-hidden="true">language</md-icon><span id="lang-text">RU</span></button>
+            <button class="portrait" aria-label="AR34">
+                <img src="https://avatars.githubusercontent.com/u/149522975?v=4" alt="AR34 Avatar" class="avatar" width="240" height="240" fetchpriority="high" decoding="async">
+            </button>
+            <h1 data-i18n="greeting">Ку, я <span>AR34!</span></h1>
+            <p class="subtitle" id="subtitle-text">Python + JS Dev</p>
+            <div class="social-links">
+                <a href="https://t.me/ArThirtyFour" target="_blank" rel="noopener"><span class="service-logo telegram" aria-hidden="true"></span>Telegram</a>
+                <a href="https://github.com/ArThirtyFour" target="_blank" rel="noopener"><span class="service-logo github" aria-hidden="true"></span>GitHub</a>
+                <a href="https://matrix.to/#/@kangel:matrix.kangel.xyz" target="_blank" rel="noopener"><span class="service-logo matrix" aria-hidden="true"></span>Matrix</a>
+                <a href="https://www.tiktok.com/@kangel_interneta_" target="_blank" rel="noopener"><span class="service-logo tiktok" aria-hidden="true"></span>TikTok</a>
+                <a href="https://steamcommunity.com/profiles/76561199780032103/" target="_blank" rel="noopener"><span class="service-logo steam" aria-hidden="true"></span>Steam</a>
             </div>
-        </div>
-    </header>
+        </header>
 
-
-    <section class="now-playing">
-        <div class="m3-card now-playing-card" id="now-playing-card">
-            <md-elevation></md-elevation>
-            <div class="np-loading" data-i18n="loadingTrack">Loading track...</div>
-        </div>
-    </section>
-
-    <section class="tech-stack">
-        <h2 data-i18n="myStack">> Мой Тех. Стек <</h2>
-        <div class="tech-chip-container">
-            <md-chip-set>
-                <md-suggestion-chip label="Python" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="JS" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="Bash" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="Flask" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="Kurigram" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="Vue.js" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="HTML" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="CSS" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="Bootstrap" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="Postman" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="Git" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="CI/CD" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="GitHub/Forgejo Actions" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="SQL" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="Linux" elevated></md-suggestion-chip>
-                <md-suggestion-chip label="Docker" elevated></md-suggestion-chip>
-            </md-chip-set>
-        </div>
-    </section>
-
-    <section class="github-stats">
-        <h2 data-i18n="githubContributions">> Контрибьюции (GitHub + Forgejo) <</h2>
-        <div class="github-graph-container m3-surface-container" id="github-graph-container">
-            <md-elevation></md-elevation>
-            <div id="github-graph" class="github-graph-content">
-                <div class="github-loading">Loading contributions...</div>
+        <section class="now-playing">
+            <div class="m3-card now-playing-card" id="now-playing-card">
+                <div class="np-loading" data-i18n="loadingTrack">Loading track...</div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="projects">
-        <h2 data-i18n="activeProjects">> Активные Проекты <</h2>
-        <div class="projects-grid">
-            <a class="m3-card" href="https://source.extera.xyz/Extera/Extera" target="_blank" rel="noopener">
-                <md-ripple></md-ripple>
-                <md-elevation></md-elevation>
-                <div class="card-header">
-                    <img src="https://avatars.githubusercontent.com/u/253452254?s=60&v=4" alt="Extera Icon" class="card-icon" width="48" height="48" loading="lazy" decoding="async">
-                    <div>
-                        <h3>Extera</h3>
-                        <p class="card-subtitle" data-i18n="exteraSubtitle">Matrix клиент</p>
+        <section class="projects">
+            <h2 data-i18n="activeProjects">> Активные Проекты <</h2>
+            <div class="projects-grid">
+                <a class="m3-card" href="https://t.me/kangelplugins" target="_blank" rel="noopener">
+                    <md-ripple></md-ripple>
+                    <div class="card-header">
+                        <img src="https://avatars.githubusercontent.com/u/239184096?s=400&u=01a56877825d4437dacae9431e7b23381dc45372&v=4" alt="KangelPlugins Icon" class="card-icon" width="48" height="48" loading="lazy" decoding="async">
+                        <div>
+                            <h3>KangelPlugins</h3>
+                            <p class="card-subtitle" data-i18n="kangelPluginsSubtitle">Exteragram Plugins</p>
+                        </div>
                     </div>
-                </div>
-                <p class="card-desc" data-i18n="exteraDesc">FluffyChat fork на стероидах. E2EE, голосовые звонки, Material You, кастомные эмодзи и многое другое.</p>
-                <md-chip-set>
-                    <md-assist-chip label="Flutter" elevated></md-assist-chip>
-                    <md-assist-chip label="Matrix" elevated></md-assist-chip>
-                    <md-assist-chip label="E2EE" elevated></md-assist-chip>
-                    <md-assist-chip label="Dart" elevated></md-assist-chip>
-                </md-chip-set>
-            </a>
+                    <p class="card-desc" data-i18n="kangelPluginsDesc">Development of a prototype plugins system for Exteragram (Python)</p>
+                    <span class="tools">exteraGram · Plugins · Python · Telegram</span>
+                    <span class="destination">Telegram <md-icon aria-hidden="true">arrow_outward</md-icon></span>
+                </a>
 
-            <a class="m3-card" href="https://t.me/kangelplugins" target="_blank" rel="noopener">
-                <md-ripple></md-ripple>
-                <md-elevation></md-elevation>
-                <div class="card-header">
-                    <img src="https://avatars.githubusercontent.com/u/239184096?s=400&u=01a56877825d4437dacae9431e7b23381dc45372&v=4" alt="KangelPlugins Icon" class="card-icon" width="48" height="48" loading="lazy" decoding="async">
-                    <div>
-                        <h3>KangelPlugins</h3>
-                        <p class="card-subtitle" data-i18n="kangelPluginsSubtitle">Exteragram Plugins</p>
+                <a class="m3-card" href="https://github.com/needy-rs/core" target="_blank" rel="noopener">
+                    <md-ripple></md-ripple>
+                    <div class="card-header">
+                        <md-icon class="card-icon" aria-hidden="true">sports_esports</md-icon>
+                        <div>
+                            <h3>Needy.rs</h3>
+                            <p class="card-subtitle" data-i18n="needySubtitle">Порт игры на Rust</p>
+                        </div>
                     </div>
-                </div>
-                <p class="card-desc" data-i18n="kangelPluginsDesc">Development of a prototype plugins system for Exteragram (Python)</p>
-                <md-chip-set>
-                    <md-assist-chip label="exteraGram" elevated></md-assist-chip>
-                    <md-assist-chip label="Plugins" elevated></md-assist-chip>
-                    <md-assist-chip label="Python" elevated></md-assist-chip>
-                    <md-assist-chip label="Telegram" elevated></md-assist-chip>
-                </md-chip-set>
-            </a>
+                    <p class="card-desc" data-i18n="needyDesc">Неофициальный порт NEEDY GIRL OVERDOSE / NEEDY STREAMER OVERLOAD.</p>
+                    <span class="tools">Rust</span>
+                    <span class="destination">GitHub <md-icon aria-hidden="true">arrow_outward</md-icon></span>
+                </a>
 
-            <a class="m3-card" href="https://internet-tenshi.kangel.xyz/" target="_blank" rel="noopener">
-                <md-ripple></md-ripple>
-                <md-elevation></md-elevation>
-                <div class="card-header">
-                    <img src="https://img.icons8.com/color/100/000000/vpn.png" alt="VPN Icon" class="card-icon" width="48" height="48" loading="lazy" decoding="async">
-                    <div>
-                        <h3 data-i18n="notMeProject">EtoNeYa</h3>
-                        <p class="card-subtitle" data-i18n="vpnServiceSubtitle">VPN Service</p>
+                <a class="m3-card" href="https://github.com/ArThirtyFour/forgejo-notifi-bot" target="_blank" rel="noopener">
+                    <md-ripple></md-ripple>
+                    <div class="card-header">
+                        <md-icon class="card-icon" aria-hidden="true">notifications</md-icon>
+                        <div>
+                            <h3>forgejo-notifi-bot</h3>
+                            <p class="card-subtitle" data-i18n="forgejoBotSubtitle">Telegram-бот</p>
+                        </div>
                     </div>
-                </div>
-                <p class="card-desc" data-i18n="vpnServiceDesc">Бесплатный VPN-сервис с поддержкой VLESS и SS протоколов. Сила трёх букв. Ключи к свободе.</p>
-                <md-chip-set>
-                    <md-assist-chip label="VPN" elevated></md-assist-chip>
-                    <md-assist-chip label="VLESS" elevated></md-assist-chip>
-                    <md-assist-chip label="SS" elevated></md-assist-chip>
-                    <md-assist-chip label="No WhiteList" elevated></md-assist-chip>
-                </md-chip-set>
-            </a>
-        </div>
-    </section>
+                    <p class="card-desc" data-i18n="forgejoBotDesc">Присылает в Telegram уведомления о коммитах, задачах и релизах из Forgejo и Gitea.</p>
+                    <span class="tools">Python · aiogram · FastAPI</span>
+                    <span class="destination">GitHub <md-icon aria-hidden="true">arrow_outward</md-icon></span>
+                </a>
+
+                <a class="m3-card" href="https://internet-tenshi.kangel.xyz/" target="_blank" rel="noopener">
+                    <md-ripple></md-ripple>
+                    <div class="card-header">
+                        <md-icon class="card-icon" aria-hidden="true">vpn_lock</md-icon>
+                        <div>
+                            <h3 data-i18n="notMeProject">EtoNeYa</h3>
+                            <p class="card-subtitle" data-i18n="vpnServiceSubtitle">VPN Service</p>
+                        </div>
+                    </div>
+                    <p class="card-desc" data-i18n="vpnServiceDesc">Бесплатный VPN-сервис с поддержкой VLESS и SS протоколов. Сила трёх букв. Ключи к свободе.</p>
+                    <span class="tools">VPN · VLESS · SS · No WhiteList</span>
+                    <span class="destination">internet-tenshi.kangel.xyz <md-icon aria-hidden="true">arrow_outward</md-icon></span>
+                </a>
+            </div>
+        </section>
     
-    <section class="projects">
-        <h2 data-i18n="selfHostedProject">> Мои селф-хост сервисы <</h2>
-        <div class="projects-grid">
-            <a class="m3-card" href="https://matrix.kangel.xyz" target="_blank" rel="noopener">
-                <md-ripple></md-ripple>
-                <md-elevation></md-elevation>
-                <div class="card-header">
-                    <img src="https://img.icons8.com/?size=100&id=uWgXc4LrgneZ&format=png&color=FFFFFF" alt="Matrix Icon" class="card-icon" width="48" height="48" loading="lazy" decoding="async">
-                    <div>
-                        <h3>Matrix</h3>
-                        <p class="card-subtitle" data-i18n="matrixHosted">Matrix Server</p>
+        <section class="services">
+            <h2 data-i18n="selfHostedProject">> Мои селф-хост сервисы <</h2>
+            <div class="projects-grid">
+                <a class="m3-card" href="https://matrix.kangel.xyz" target="_blank" rel="noopener">
+                    <md-ripple></md-ripple>
+                    <div class="card-header">
+                        <span class="service-logo matrix" aria-hidden="true"></span>
+                        <div>
+                            <h3>Matrix</h3>
+                            <p class="card-subtitle" data-i18n="matrixHosted">Matrix Server</p>
+                        </div>
                     </div>
-                </div>
-                <md-chip-set>
-                    <md-assist-chip label="Selfhosted" elevated></md-assist-chip>
-                    <md-assist-chip label="Matrix" elevated></md-assist-chip>
-                </md-chip-set>
-            </a>
-            <a class="m3-card" href="https://search.kangel.xyz" target="_blank" rel="noopener">
-                <md-ripple></md-ripple>
-                <md-elevation></md-elevation>
-                <div class="card-header">
-                    <img src="https://img.icons8.com/?size=100&id=132&format=png&color=FFFFFF" alt="Searxng Icon" class="card-icon" width="48" height="48" loading="lazy" decoding="async">
-                    <div>
-                        <h3>SearXNG</h3>
-                        <p class="card-subtitle" data-i18n="searXNGHosted">Searxng instance</p>
+                    <span class="destination">matrix.kangel.xyz <md-icon aria-hidden="true">arrow_outward</md-icon></span>
+                </a>
+                <a class="m3-card" href="https://search.kangel.xyz" target="_blank" rel="noopener">
+                    <md-ripple></md-ripple>
+                    <div class="card-header">
+                        <span class="service-logo searxng" aria-hidden="true"></span>
+                        <div>
+                            <h3>SearXNG</h3>
+                            <p class="card-subtitle" data-i18n="searXNGHosted">Searxng instance</p>
+                        </div>
                     </div>
-                </div>
-                <md-chip-set>
-                    <md-assist-chip label="Selfhosted" elevated></md-assist-chip>
-                    <md-assist-chip label="Privacy" elevated></md-assist-chip>
-                    <md-assist-chip label="Search Engine" elevated></md-assist-chip>
-                </md-chip-set>
-            </a>
-            <a class="m3-card" href="https://git.kangel.xyz" target="_blank" rel="noopener">
-                <md-ripple></md-ripple>
-                <md-elevation></md-elevation>
-                <div class="card-header">
-                    <img src="https://img.icons8.com/?size=100&id=38389&format=png&color=FFFFFF" alt="Git Icon" class="card-icon" width="48" height="48" loading="lazy" decoding="async">
-                    <div>
-                        <h3>Git Server</h3>
-                        <p class="card-subtitle" data-i18n="gitHosted">Git Server</p>
+                    <span class="destination">search.kangel.xyz <md-icon aria-hidden="true">arrow_outward</md-icon></span>
+                </a>
+                <a class="m3-card" href="https://git.kangel.xyz" target="_blank" rel="noopener">
+                    <md-ripple></md-ripple>
+                    <div class="card-header">
+                        <span class="service-logo git" aria-hidden="true"></span>
+                        <div>
+                            <h3>Git Server</h3>
+                            <p class="card-subtitle" data-i18n="gitHosted">Git Server</p>
+                        </div>
                     </div>
-                </div>
-                <md-chip-set>
-                    <md-assist-chip label="Selfhosted" elevated></md-assist-chip>
-                    <md-assist-chip label="Git" elevated></md-assist-chip>
-                    <md-assist-chip label="DevOps" elevated></md-assist-chip>
-                </md-chip-set>
-            </a>
-        </div>
-    </section>
+                    <span class="destination">git.kangel.xyz <md-icon aria-hidden="true">arrow_outward</md-icon></span>
+                </a>
+            </div>
+        </section>
 
+        <section class="tech-stack">
+            <h2 data-i18n="myStack">> Мой Тех. Стек <</h2>
+            <dl class="tech-chip-container">
+                <div><dt data-i18n="languages">Языки</dt><dd>Python · JavaScript · Bash · SQL</dd></div>
+                <div><dt>Backend</dt><dd>Flask · Kurigram · Postman</dd></div>
+                <div><dt>Frontend</dt><dd>Vue.js · HTML · CSS · Bootstrap</dd></div>
+                <div><dt>DevOps</dt><dd>Linux · Docker · Git · CI/CD · GitHub/Forgejo Actions</dd></div>
+            </dl>
+        </section>
+
+        <section class="github-stats">
+            <h2 data-i18n="githubContributions">> Контрибьюции (GitHub + Forgejo) <</h2>
+            <div class="github-graph-container m3-surface-container" id="github-graph-container">
+                <div id="github-graph" class="github-graph-content">
+                    <div class="github-loading">Loading contributions...</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
     <footer id="footer-message">
         <p data-i18n="footerQuote">"Ведь я и есть тот самый интернет-ангел.... 
         Которого вы проебали"</p>
     </footer>
 
-    <script src="scripts/script.js"></script>
+    <script src="scripts/script.js?v=6"></script>
     <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a2250bce05d4cfaa8691c0475485dee"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
